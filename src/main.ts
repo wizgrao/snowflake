@@ -3,6 +3,9 @@ import './style.css'
 
 const PRESET = 4;
 
+type State = { alpha: number, beta: number, gamma: number, scale: number, iters: number }
+
+
 export type Result<T> =
     | { type: "error", error: string }
     | { type: "ok", value: T }
@@ -141,7 +144,15 @@ const start = async () => {
     });
 
     const canvas = document.querySelector('canvas');
+    if (!canvas) {
+        console.log("no canvas");
+        return
+    }
     const context = canvas.getContext('webgpu');
+    if (!context) {
+        console.log("no context");
+        return
+    }
     const format = gpu.getPreferredCanvasFormat()
     context.configure({ device, format });
 
@@ -261,7 +272,7 @@ const start = async () => {
         }
     ]
     let stateObj = presets[PRESET]
-    const render = async ({ alpha, beta, gamma, iters, scale }) => {
+    const render = async ({ alpha, beta, gamma, iters, scale }: { alpha: number, beta: number, gamma: number, scale: number, iters: number }) => {
         const dataInput = [];
         for (let i = 0; i < numElements; i++) {
             dataInput.push(beta);
@@ -301,14 +312,16 @@ const start = async () => {
         const buffer = encoder.finish();
         device.queue.submit([buffer]);
     };
-    const addListener = ((v: string, parseFunc: (arg0: string) => any) => {
-
+    const addListener = ((v: keyof State, parseFunc: (arg0: string) => any) => {
         const element = document.getElementById(v)
+        if (!element) {
+            return
+        }
         element.addEventListener("change", (x) => {
             stateObj[v] = parseFunc((x.target as HTMLInputElement).value);
             render(stateObj);
         });
-        (element as HTMLInputElement).value = stateObj[v];
+        (element as HTMLInputElement).value = String(stateObj[v]);
     });
     addListener("alpha", parseFloat);
     addListener("beta", parseFloat);
