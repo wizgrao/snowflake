@@ -7,26 +7,80 @@
     <title>snowflake</title>
   </head>
   <body>
-      <canvas width=1024 height=1024></canvas>
-      <div>
+    <canvas width="1024" height="1024"></canvas>
+    <div>
       <label for="alpha">alpha</label>
-      <input type="number" min="0" max="2" step="0.01" id="alpha" placeholder="1.8" value="1.8"/>
-      </div>
-      <div>
+      <input
+        type="number"
+        min="0"
+        max="2"
+        step="0.01"
+        id="alpha"
+        placeholder="1.8"
+        value="1.8"
+      />
+    </div>
+    <div>
       <label for="beta">beta</label>
-      <input type="number" min="0" max="2" step="0.001" id="beta" placeholder="0.75" value="0.75"/>
-      </div>
-      <div>
+      <input
+        type="number"
+        min="0"
+        max="2"
+        step="0.001"
+        id="beta"
+        placeholder="0.75"
+        value="0.75"
+      />
+    </div>
+    <div>
       <label for="gamma">gamma</label>
-      <input type="number" min="0" max="2" step="0.001" id="gamma" placeholder="0.01" value="0.01"/>
-
-      </div>
-      <div>
+      <input
+        type="number"
+        min="0"
+        max="2"
+        step="0.001"
+        id="gamma"
+        placeholder="0.01"
+        value="0.01"
+      />
+    </div>
+    <div>
       <label for="iters">iters</label>
-      <input type="number" min="0" max="1000" step="1" id="iters" placeholder="50" value="50"/>
-      </div>
+      <input
+        type="number"
+        min="0"
+        max="1000"
+        step="1"
+        id="iters"
+        placeholder="50"
+        value="50"
+      />
+    </div>
+    <div>
+      <label for="rows">rows</label>
+      <input
+        type="number"
+        min="1"
+        max="1024"
+        step="1"
+        id="rows"
+        placeholder="50"
+        value="50"
+      />
+    </div>
+    <div>
+      <label for="cols">columns</label>
+      <input
+        type="number"
+        min="1"
+        max="1024"
+        step="1"
+        id="cols"
+        placeholder="50"
+        value="50"
+      />
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
-  <p>
-  </p>
+  <p></p>
 </html>
