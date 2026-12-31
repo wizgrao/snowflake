@@ -83,6 +83,7 @@ const start = async () => {
   };
   const renderPipeline = device.createRenderPipeline(renderPipelineDescriptor);
   const bindGroupA = device.createBindGroup({
+    label: "first compute bind group",
     layout: computePipeline.getBindGroupLayout(0),
     entries: [
       {
@@ -100,6 +101,7 @@ const start = async () => {
     ],
   });
   const renderBindGroup = device.createBindGroup({
+    label: "render bind group",
     layout: renderPipeline.getBindGroupLayout(0),
     entries: [
       {
@@ -110,13 +112,10 @@ const start = async () => {
         binding: 1,
         resource: { buffer: dataBufferA },
       },
-      {
-        binding: 2,
-        resource: { buffer: dataBufferB },
-      },
     ],
   });
   const bindGroupB = device.createBindGroup({
+    label: "second compute bind group",
     layout: computePipeline.getBindGroupLayout(0),
     entries: [
       {
@@ -227,19 +226,35 @@ const start = async () => {
     const buffer = encoder.finish();
     device.queue.submit([buffer]);
   };
-  const addListener = (
-    v: keyof State,
-    parseFunc: (inputValue: string) => any,
+
+  const addListener = <K extends keyof State>(
+    k: K,
+    parseFunc: (inputValue: string) => State[K],
+    printFunc: (value: State[K]) => string = String,
   ) => {
-    const element = document.getElementById(v);
+    const element = document.getElementById(k);
     if (!element) {
       return;
     }
-    element.addEventListener("change", (x) => {
-      stateObj[v] = parseFunc((x.target as HTMLInputElement).value);
+    const url = new URL(window.location.href);
+
+    const valueFromSearchParams = url.searchParams.get(k);
+    if (valueFromSearchParams) {
+      stateObj[k] = parseFunc(valueFromSearchParams);
+    }
+
+    url.searchParams.set(k, printFunc(stateObj[k]));
+    window.history.replaceState({}, "", url);
+
+    element.addEventListener("change", (evt) => {
+      const url = new URL(window.location.href);
+      const newValue = (evt.target as HTMLInputElement).value;
+      stateObj[k] = parseFunc(newValue);
+      url.searchParams.set(k, newValue);
+      window.history.replaceState({}, "", url);
       render(stateObj);
     });
-    (element as HTMLInputElement).value = String(stateObj[v]);
+    (element as HTMLInputElement).value = String(stateObj[k]);
   };
   addListener("alpha", parseFloat);
   addListener("beta", parseFloat);
