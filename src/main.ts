@@ -14,9 +14,6 @@ type State = {
   cols: number;
 };
 
-export type Result<T> =
-  { type: "error"; error: string } | { type: "ok"; value: T };
-
 const snowflakeModule = (device: GPUDevice) => {
   return device.createShaderModule({
     label: "snowflake iter shader module",
